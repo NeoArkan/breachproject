@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumo · Breach Pause</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+    .prompt { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+    .section-label { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+
+    .card-image {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 0 0 16px;
+      border: 1px solid var(--border);
+    }
+
+    .source {
+      margin: -8px 0 18px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    .moods {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .mood-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
+      background: transparent;
+      opacity: 0.6;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .mood-btn.selected {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #fde68a;
+    }
+
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      font-weight: 600;
+    }
+
+    .done-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .done-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ok);
+      margin-bottom: 8px;
+    }
+
+    .done-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Mini-jeux */
+    .game-area {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      margin: 0 0 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .game-under {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 17px;
+      color: #fde68a;
+    }
+
+    .game-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .game-hint {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .firefly {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      margin: -17px 0 0 -17px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, rgba(250, 204, 21, 0.55) 45%, rgba(250, 204, 21, 0) 72%);
+      box-shadow: 0 0 22px 8px rgba(250, 204, 21, 0.35);
+      transition: left 1.2s ease-in-out, top 1.2s ease-in-out;
+      touch-action: none;
+    }
+
+    .firefly-count {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .balloon {
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      margin-left: -30px;
+      width: 60px;
+      font-size: 54px;
+      line-height: 1;
+      text-align: center;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .balloon.release {
+      transition: transform 0.9s ease-in, opacity 0.9s ease-in;
+    }
+
+    .balloon.back {
+      transition: transform 0.25s ease-out;
+    }
+
+    .fade-in { animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .firefly, .balloon.release, .balloon.back { transition: none; }
+      .fade-in { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="mainCard">
+    <div class="badge">Kumo · Breach Pause</div>
+    <h1 id="cardTitle">Chargement...</h1>
+    <img class="card-image" id="cardImage" alt="" hidden />
+    <p class="prompt" id="cardPrompt"></p>
+    <p class="source" id="cardSource" hidden></p>
+
+    <div id="gameWrap" hidden>
+      <div class="game-area" id="gameArea"></div>
+      <p class="game-hint" id="gameHint"></p>
+    </div>
+
+    <div id="reveal">
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnStop">Je pose le téléphone</button>
+        <button type="button" id="btnContinue">Encore 2 min en conscience</button>
+      </div>
+
+      <div class="moods" id="moods">
+        <button type="button" class="mood-btn" data-mood="Top" title="J'ai aimé" aria-label="J'ai aimé">😄</button>
+        <button type="button" class="mood-btn" data-mood="Bien" title="Plutôt bien" aria-label="Plutôt bien">🙂</button>
+        <button type="button" class="mood-btn" data-mood="Bof" title="Bof" aria-label="Bof">😐</button>
+        <button type="button" class="mood-btn" data-mood="Relou" title="Relou" aria-label="Relou">😒</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyhr9U5x4SuOsPkHrDm6L3mam-zSuQ3FOuyP8qCRsVmdw-_m1gBz2sLcFrHk5Sa2Ltu/exec";
+
+    // Textes de boutons utilisés quand une carte n'en précise pas
+    const DEFAULT_LEAVE = "Je pose le téléphone";
+    const DEFAULT_STAY = "Encore 2 min en conscience";
+
+    // Délai de lecture : les smileys et les boutons n'apparaissent qu'après ce temps (en ms),
+    // pour qu'on ne puisse pas passer la carte sans l'avoir lue. Mettre 0 pour les afficher tout de suite.
+    const READ_DELAY_MS = 2000;
+
+    // Rangée de 4 smileys (ressenti). true = visible (builds de test), false = masquée (version publique).
+    const SHOW_MOOD = true;
+
+    // Délai de secours : les boutons d'un mini-jeu apparaissent toujours après ce temps
+    const GAME_FALLBACK_MS = 25000;
+
+    // image : chemin du fichier (ex. "images/leonidas-01.jpg") ou "" pour aucune image
+    // game  : "buee" | "luciole" | "ballon" | "grattage" (carte jeu) ou absent
+    // leave : bouton qui ramène à l'accueil ; stay : bouton qui laisse sur l'appli
+    const CARDS = [
+      // ---------- HUMOUR ----------
+      {
+        id: "humour-01-leonidas",
+        title: "THIS IS SPARTA!",
+        text: "Léonidas : « Aucun homme ne franchira ce passage ! » Instagram : « Tiens, regarde cette vidéo de lasagnes. »",
+        image: "images/leonidas-01.jpg",
+        leave: "Défendre mon temps libre",
+        stay: "POUR LES LASAGNES !"
+      },
+      {
+        id: "humour-02-joconde",
+        title: "On a un problème, Léonard.",
+        text: "La Joconde scrolle depuis 3 heures. On n’ose pas imaginer pourquoi elle sourit",
+        image: "images/monalisa-scroll-01.jpg",
+        leave: "Et si j’allais au Louvre maintenant ?",
+        stay: "Encore un chef-d’œuvre sur Instagram"
+      },
+      {
+        id: "humour-03-cri",
+        title: "C’EST DONC ÇA, L’INFINI ?",
+        text: "Munch découvre qu’il existe 847 392 vidéos de chats. Il n’en est qu’à la première.",
+        image: "images/munch-scroll-01.jpg",
+        leave: "Sauver mes oreilles",
+        stay: "J’EN VEUX ENCORE !"
+      },
+      {
+        id: "humour-04-titanic",
+        title: "Le dernier Reel du Titanic.",
+        text: "« Tuto Instagram : 5 signes que votre bateau va couler. Le numéro 4 va vous surprendre. »",
+        image: "images/titanic-scroll-01.jpg",
+        leave: "Les canots, s’il vous plaît !",
+        stay: "Je regarde juste la fin"
+      },
+      {
+        id: "humour-05-armstrong",
+        title: "Un petit pas pour l’homme…",
+        text: "Premier homme sur la Lune. Premier homme à regarder des Reels dans l’espace.",
+        image: "images/armstrong-scroll-01.jpg",
+        leave: "Retour sur Terre",
+        stay: "La NASA peut attendre"
+      },
+
+      // ---------- KOANS / PROVERBES ----------
+      {
+        id: "koan-01-premier-pas",
+        title: "Le voyage de mille lieues",
+        text: "« Un voyage de mille lieues commence toujours par un premier pas. »",
+        source: "Tao Te King, chapitre 64 (traduction française usuelle)",
+        image: "images/first-step-01.jpg",
+        leave: "Faire le premier pas",
+        stay: "Je poursuis mon voyage"
+      },
+      {
+        id: "koan-02-silence",
+        title: "Parler ou savoir ?",
+        text: "« Celui qui sait ne parle pas. Celui qui parle ne sait pas. »",
+        source: "Tao Te King, chapitre 56 (traduction française usuelle)",
+        image: "images/silence-01.jpg",
+        leave: "Savourer le silence",
+        stay: "Encore quelques mots"
+      },
+      {
+        id: "koan-03-tasse",
+        title: "Une tasse trop pleine",
+        text: "« Comment pourrais-je vous montrer le zen si votre tasse est déjà pleine ? »",
+        source: "Inspiré de l’histoire de Nan-in, rapportée dans Zen Flesh, Zen Bones (1957) — reformulation",
+        image: "images/tea-cup-01.jpg",
+        leave: "Vider ma tasse",
+        stay: "Encore une gorgée"
+      },
+      {
+        id: "koan-04-riviere",
+        title: "On ne se baigne jamais deux fois",
+        text: "« On ne se baigne jamais deux fois dans le même fleuve. »",
+        source: "Héraclite, fragment B91 (traduction française usuelle)",
+        image: "images/river-01.jpg",
+        leave: "Changer de courant",
+        stay: "Suivre le fil"
+      },
+      {
+        id: "koan-05-non-agir",
+        title: "Laisser faire",
+        text: "« Le sage agit sans agir et enseigne sans parler. »",
+        source: "Tao Te King, chapitre 2 (traduction française usuelle)",
+        image: "images/tao-nature-01.jpg",
+        leave: "Laisser venir",
+        stay: "Continuer tranquillement"
+      },
+
+      // ---------- MINI-CHALLENGES ----------
+      {
+        id: "defi-01-eau",
+        title: "Le mouvement de l’eau",
+        text: "Pose ton téléphone. Fais monter et descendre lentement tes bras pendant une minute.",
+        image: "",
+        leave: "Relever le défi",
+        stay: "Pas maintenant"
+      },
+      {
+        id: "defi-02-poete",
+        title: "Poète d’un jour",
+        text: "Pose ton téléphone et écris quatre vers sur ce qui t’entoure. Pas besoin de rimes !",
+        image: "",
+        leave: "Relever le défi",
+        stay: "Pas maintenant"
+      },
+      {
+        id: "defi-03-picasso",
+        title: "Picasso pendant 60 secondes",
+        text: "Pose ton téléphone. Prends une feuille et dessine l’objet le plus proche. Tu as une minute !",
+        image: "",
+        leave: "Relever le défi",
+        stay: "Pas maintenant"
+      },
+      {
+        id: "defi-04-sons",
+        title: "La bande-son du réel",
+        text: "Pose ton téléphone, ferme les yeux et identifie cinq sons autour de toi.",
+        image: "",
+        leave: "Relever le défi",
+        stay: "Pas maintenant"
+      },
+      {
+        id: "defi-05-epaules",
+        title: "Dérouille la machine",
+        text: "Pose ton téléphone, fais dix cercles avec tes épaules, puis étire les bras vers le ciel.",
+        image: "",
+        leave: "Relever le défi",
+        stay: "Pas maintenant"
+      },
+      {
+        id: "defi-06-details",
+        title: "Trois détails",
+        text: "Pose ton téléphone, regarde autour de toi. Trouve trois détails que tu n’avais jamais remarqués.",
+        image: "",
+        leave: "Relever le défi",
+        stay: "Pas maintenant"
+      },
+
+      // ---------- FUNNY FACTS ----------
+      {
+        id: "fact-01-foret",
+        title: "Le Wi-Fi de la forêt",
+        text: "Certains chercheurs pensent que les champignons permettent aux arbres d’échanger des nutriments et des signaux. La nature avait son réseau bien avant Instagram !",
+        image: "images/funny-fact-forest-network-01.jpg",
+        leave: "Une petite balade ?",
+        stay: "Encore un peu de réseau"
+      },
+      {
+        id: "fact-02-poulpe",
+        title: "Trois cœurs, zéro notifications",
+        text: "Le poulpe a trois cœurs et du sang bleu. Pas étonnant qu’il ait l’air aussi détendu au fond de l’océan.",
+        image: "images/funny-fact-three-hearts-01.jpg",
+        leave: "Un peu d’air frais ?",
+        stay: "Encore une vidéo marine"
+      },
+      {
+        id: "fact-03-banane",
+        title: "La botanique est bizarre",
+        text: "La banane est une baie, mais la fraise n’en est pas une. Une petite visite à la cuisine pourrait réserver d’autres surprises !",
+        image: "images/funny-fact-fruit-confusion-01.jpg",
+        leave: "Pause fruitée ?",
+        stay: "Je reste dans mon panier"
+      },
+      {
+        id: "fact-04-flamant",
+        title: "Un drôle de déjeuner",
+        text: "Les flamants roses mangent avec le bec retourné. Il paraît que le monde est plein de choses étonnantes à observer !",
+        image: "images/funny-fact-flamingo-lunch-01.jpg",
+        leave: "Explorer le monde réel ?",
+        stay: "Encore quelques Reels"
+      },
+      {
+        id: "fact-05-nez",
+        title: "Tu as un nez, regarde !",
+        text: "Ton nez est toujours dans ton champ de vision, mais ton cerveau l’ignore. C’est fou tout ce qui se trouve juste devant nous !",
+        image: "images/funny-fact-nose-vision-01.jpg",
+        leave: "Regarder autour de moi",
+        stay: "Encore un peu d’écran"
+      },
+
+      // ---------- EXPÉRIENCES DE PENSÉE ----------
+      {
+        id: "pensee-01-futur",
+        title: "Un message de ton futur toi",
+        text: "Imagine que ton toi de dans 10 ans puisse t’envoyer un seul message. Que voudrait-il te raconter sur la journée d’aujourd’hui ?",
+        image: "images/thought-experiment-future-self-01.jpg",
+        leave: "Je pose le téléphone et j’y réfléchis",
+        stay: "Je poursuis mon voyage"
+      },
+      {
+        id: "pensee-02-25h",
+        title: "Une heure en cadeau",
+        text: "Imagine que demain ait 25 heures au lieu de 24. Une heure supplémentaire, rien que pour toi. Qu’en ferais-tu ?",
+        image: "images/thought-experiment-25-hours-01.jpg",
+        leave: "Je pose le téléphone et j’y réfléchis",
+        stay: "Je profite de celle-ci"
+      },
+      {
+        id: "pensee-03-musee",
+        title: "Une exposition permanente",
+        text: "Imagine un musée consacré à ta vie. Quelle scène de ta journée actuelle mériterait d’être exposée dans 20 ans ?",
+        image: "images/thought-experiment-life-museum-01.jpg",
+        leave: "Je pose le téléphone et j’y réfléchis",
+        stay: "Je visite encore Instagram"
+      },
+      {
+        id: "pensee-04-derniere-fois",
+        title: "Sans le savoir",
+        text: "Certaines choses arrivent pour la dernière fois sans qu’on le sache : un fou rire, une conversation, un coucher de soleil à un endroit précis. Quelle petite chose aimerais-tu revivre aujourd’hui ?",
+        image: "images/thought-experiment-last-time-01.jpg",
+        leave: "Je pose le téléphone et j’y réfléchis",
+        stay: "Encore quelques instants"
+      },
+      {
+        id: "pensee-05-sans-ecran",
+        title: "Une journée déconnectée",
+        text: "Imagine que tous les écrans disparaissent pendant 24 heures. Quelle serait la première chose que tu ferais ? Et la deuxième ?",
+        image: "images/thought-experiment-screenless-day-01.jpg",
+        leave: "Je pose le téléphone et j’y réfléchis",
+        stay: "Je reste connecté"
+      }
+    ];
+
+    // Cartes mini-jeux : désactivées pour les premiers tests (INCLUDE_GAMES = false).
+    // Pour les réactiver, passer INCLUDE_GAMES à true ; le code des jeux reste en place.
+    const INCLUDE_GAMES = false;
+
+    // Boutons cachés jusqu'à la fin du jeu, ou après 25 s dans tous les cas
+    const GAME_CARDS = [
+      {
+        id: "jeu-01-buee",
+        game: "buee",
+        title: "Un peu de transparence",
+        text: "On dirait que l’écran est couvert de buée…",
+        image: "",
+        leave: "Je pose mon téléphone",
+        stay: "C’est bien beau mais je préfère scroller"
+      },
+      {
+        id: "jeu-02-luciole",
+        game: "luciole",
+        title: "Petite chasse nocturne",
+        text: "Une luciole s’est invitée sur ton écran !",
+        image: "",
+        leave: "Je pose mon téléphone",
+        stay: "C’est bien beau mais je préfère scroller"
+      },
+      {
+        id: "jeu-03-ballon",
+        game: "ballon",
+        title: "Laisse-le s’envoler",
+        text: "Ce ballon semble avoir besoin d’un peu d’aide.",
+        image: "",
+        leave: "Je pose mon téléphone",
+        stay: "C’est bien beau mais je préfère scroller"
+      },
+      {
+        id: "jeu-04-grattage",
+        game: "grattage",
+        title: "Qu’est-ce qui se cache dessous ?",
+        text: "Quelque chose se cache sous cette surface…",
+        image: "",
+        leave: "Je pose mon téléphone",
+        stay: "C’est bien beau mais je préfère scroller"
+      }
+    ];
+
+    const ACTIVE_CARDS = INCLUDE_GAMES ? CARDS.concat(GAME_CARDS) : CARDS;
+
+    const GAME_HINTS = {
+      buee: "Frotte l’écran avec ton doigt.",
+      luciole: "Touche la luciole trois fois.",
+      ballon: "Fais glisser le ballon vers le haut.",
+      grattage: "Gratte la surface avec ton doigt."
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const user = (params.get("u") || "anonyme").trim();
+    const app = (params.get("app") || "reseau").trim();
+    const palier = (params.get("palier") || "").trim();
+
+    // Choix de la carte : ?card=<id> force une carte (pour tester), sinon tirage au hasard
+    // sans reprendre la carte précédente (si le stockage de la WebView le permet).
+    function pickCard() {
+      const forced = (params.get("card") || "").trim();
+      if (forced) {
+        const f = CARDS.concat(GAME_CARDS).find((c) => c.id === forced);
+        if (f) return f;
+      }
+      let lastId = "";
+      try { lastId = localStorage.getItem("kumo_last_card") || ""; } catch (e) {}
+      const pool = ACTIVE_CARDS.filter((c) => c.id !== lastId);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      try { localStorage.setItem("kumo_last_card", chosen.id); } catch (e) {}
+      return chosen;
+    }
+
+    const card = pickCard();
+    const shownAt = Date.now();
+    let selectedMood = "";
+
+    document.getElementById("cardTitle").textContent = card.title.replaceAll("{app}", app);
+    document.getElementById("cardPrompt").textContent = card.text.replaceAll("{app}", app);
+    document.getElementById("btnStop").textContent = (card.leave || DEFAULT_LEAVE).replaceAll("{app}", app);
+    document.getElementById("btnContinue").textContent = (card.stay || DEFAULT_STAY).replaceAll("{app}", app);
+
+    // Image : affichée seulement si un chemin est renseigné et que le fichier se charge
+    if (card.image) {
+      const img = document.getElementById("cardImage");
+      img.onerror = () => { img.hidden = true; };
+      img.onload = () => { img.hidden = false; };
+      img.src = card.image;
+    }
+
+    if (card.source) {
+      const src = document.getElementById("cardSource");
+      src.textContent = card.source;
+      src.hidden = false;
+    }
+
+    if (!SHOW_MOOD) document.getElementById("moods").hidden = true;
+    const moodButtons = document.querySelectorAll(".mood-btn");
+    moodButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        moodButtons.forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedMood = btn.dataset.mood;
+      });
+    });
+
+    // ---------- Mini-jeux ----------
+    function revealChoices() {
+      const r = document.getElementById("reveal");
+      if (!r.hidden) return;
+      r.hidden = false;
+      r.classList.add("fade-in");
+    }
+
+    // Buée et grattage : un calque à effacer au doigt
+    function scratchGame(area, opts, onDone) {
+      const W = area.clientWidth || 300;
+      const H = area.clientHeight || 170;
+
+      const under = document.createElement("div");
+      under.className = "game-under";
+      under.textContent = opts.under;
+      area.appendChild(under);
+
+      const canvas = document.createElement("canvas");
+      canvas.className = "game-canvas";
+      canvas.width = W;
+      canvas.height = H;
+      area.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = opts.color;
+      ctx.fillRect(0, 0, W, H);
+      if (opts.sparkle) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
+        for (let i = 0; i < 60; i++) {
+          ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+        }
+      }
+
+      let drawing = false;
+      let last = null;
+      let finished = false;
+      let lastCheck = 0;
+
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+      }
+
+      function erase(from, to) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 36;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      }
+
+      function clearedRatio() {
+        const data = ctx.getImageData(0, 0, W, H).data;
+        let cleared = 0;
+        let total = 0;
+        for (let i = 3; i < data.length; i += 64) {
+          total++;
+          if (data[i] < 40) cleared++;
+        }
+        return total ? cleared / total : 0;
+      }
+
+      function check() {
+        if (finished) return;
+        if (clearedRatio() >= 0.55) {
+          finished = true;
+          canvas.style.transition = "opacity 0.4s";
+          canvas.style.opacity = "0";
+          onDone();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        drawing = true;
+        last = pos(e);
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        erase(last, last);
+        e.preventDefault();
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const p = pos(e);
+        erase(last, p);
+        last = p;
+        const now = Date.now();
+        if (now - lastCheck > 250) {
+          lastCheck = now;
+          check();
+        }
+        e.preventDefault();
+      });
+      const stop = () => { drawing = false; check(); };
+      canvas.addEventListener("pointerup", stop);
+      canvas.addEventListener("pointercancel", stop);
+    }
+
+    // Luciole : trois touches sur une cible qui se déplace doucement
+    function fireflyGame(area, onDone) {
+      const counter = document.createElement("div");
+      counter.className = "firefly-count";
+      counter.textContent = "0 / 3";
+      area.appendChild(counter);
+
+      const fly = document.createElement("div");
+      fly.className = "firefly";
+      area.appendChild(fly);
+
+      let hits = 0;
+      let finished = false;
+
+      function move() {
+        const W = area.clientWidth || 300;
+        const H = area.clientHeight || 170;
+        fly.style.left = 30 + Math.random() * (W - 60) + "px";
+        fly.style.top = 30 + Math.random() * (H - 60) + "px";
+      }
+
+      move();
+      const timer = setInterval(move, 1300);
+
+      fly.addEventListener("pointerdown", (e) => {
+        if (finished) return;
+        hits++;
+        counter.textContent = hits + " / 3";
+        e.preventDefault();
+        if (hits >= 3) {
+          finished = true;
+          clearInterval(timer);
+          fly.style.opacity = "0";
+          onDone();
+        } else {
+          move();
+        }
+      });
+    }
+
+    // Ballon : glisser vers le haut pour le libérer
+    function balloonGame(area, onDone) {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.textContent = "🎈";
+      area.appendChild(b);
+
+      let startY = null;
+      let dy = 0;
+      let finished = false;
+
+      b.addEventListener("pointerdown", (e) => {
+        if (finished) return;
+        startY = e.clientY;
+        b.classList.remove("back");
+        try { b.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+      b.addEventListener("pointermove", (e) => {
+        if (startY === null || finished) return;
+        dy = Math.min(0, e.clientY - startY);
+        b.style.transform = "translateY(" + dy + "px)";
+        if (dy <= -110) {
+          finished = true;
+          b.classList.add("release");
+          b.style.transform = "translateY(-260px)";
+          b.style.opacity = "0";
+          onDone();
+        }
+        e.preventDefault();
+      });
+      const end = () => {
+        if (finished) return;
+        startY = null;
+        dy = 0;
+        b.classList.add("back");
+        b.style.transform = "translateY(0)";
+      };
+      b.addEventListener("pointerup", end);
+      b.addEventListener("pointercancel", end);
+    }
+
+    function startGame(kind) {
+      const wrap = document.getElementById("gameWrap");
+      const area = document.getElementById("gameArea");
+      wrap.hidden = false;
+      document.getElementById("gameHint").textContent = GAME_HINTS[kind] || "";
+      document.getElementById("reveal").hidden = true;
+
+      let revealed = false;
+      const done = () => {
+        if (revealed) return;
+        revealed = true;
+        setTimeout(revealChoices, 500);
+      };
+
+      // Délai de secours : les boutons apparaissent toujours, même si le jeu ne se termine pas
+      setTimeout(() => { revealed = true; revealChoices(); }, GAME_FALLBACK_MS);
+
+      try {
+        if (kind === "buee") {
+          scratchGame(area, { color: "rgba(200, 215, 230, 0.92)", under: "Voilà, c’est plus clair.", sparkle: false }, done);
+        } else if (kind === "grattage") {
+          scratchGame(area, { color: "#c9a227", under: "✨ Bien joué ✨", sparkle: true }, done);
+        } else if (kind === "luciole") {
+          fireflyGame(area, done);
+        } else if (kind === "ballon") {
+          balloonGame(area, done);
+        } else {
+          revealChoices();
+        }
+      } catch (e) {
+        // Si le jeu plante, on montre les boutons tout de suite
+        revealChoices();
+      }
+    }
+
+    if (card.game) {
+      startGame(card.game);
+    } else if (READ_DELAY_MS > 0) {
+      document.getElementById("reveal").hidden = true;
+      setTimeout(revealChoices, READ_DELAY_MS);
+    }
+
+    // ---------- Envoi du choix (ne pas modifier : ferme la fenêtre Automate) ----------
+    function sendChoice(automateChoice) {
+      // Automate intercepte http://localhost/ok : le dialog se ferme et le flux part en YES.
+      // Le paramètre choice est renvoyé dans urlResult (bloc 22).
+      setTimeout(() => {
+        window.location.href = "http://localhost/ok?choice=" + encodeURIComponent(automateChoice);
+      }, 300);
+    }
+
+    function sendEvent(action, automateChoice) {
+      const reactionMs = Date.now() - shownAt;
+      const cardTag = palier ? `${card.id}:${app}:${palier}` : `${card.id}:${app}`;
+      const payload = {
+        timestamp: new Date().toISOString(),
+        user: user,
+        cardId: cardTag,
+        mood: selectedMood || "non_precise",
+        action: action,
+        reactionMs: reactionMs
+      };
+
+      // keepalive: true garantit l'envoi vers Google Sheets même si la fenêtre change d'URL ou se ferme tout de suite
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById("mainCard").innerHTML = `
+        <div class="done-box">
+          <div class="done-title">✓ C'est noté !</div>
+          <div class="done-sub">Fermeture en cours...</div>
+        </div>
+      `;
+
+      sendChoice(automateChoice);
+    }
+
+    document.getElementById("btnStop").addEventListener("click", () => sendEvent("stop_phone", "leave"));
+    document.getElementById("btnContinue").addEventListener("click", () => sendEvent("continue_2min", "continue"));
+  </script>
+</body>
+</html>
