@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "normal",
-  "conditions": { "test-defilement-dev-01": "A" },
+  "conditions": { "test-defilement-dev-01": "B" },
   "play": { "seuils_min": [5, 10, 20], "repetition_min": 10 },
   "defilement": {
     "seuils_min": [0.5, 1, 1.5],
