@@ -1,9 +1,10 @@
 {
   "version": 1,
   "mode": "normal",
+  "conditions": { "test-defilement-dev-01": "A" },
   "play": { "seuils_min": [5, 10, 20], "repetition_min": 10 },
   "defilement": {
-    "seuils_min": [0.5, 1, 1.5],
+    "seuils_min": [3, 6, 10],
     "repetition_min": 5,
     "classes_comptees": ["ViewPager"]
   }
