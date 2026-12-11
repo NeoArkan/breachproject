@@ -1,6 +1,6 @@
-{
+{{
   "version": 1,
-  "mode": "observation",
+  "mode": "normal",
   "play": { "seuils_min": [5, 10, 20], "repetition_min": 10 },
   "defilement": {
     "seuils_min": [3, 6, 10],
