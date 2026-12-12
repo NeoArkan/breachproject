@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "normal",
-  "conditions": { "test-defilement-dev-01": "A" },
+  "conditions": { "test-defilement-dev-01": "B" },
   "profils": {
     "A": { "regle": "temps", "seuils_min": [0.5, 1, 1.5], "repetition_min": 0.5 },
     "B": { "regle": "defilement", "seuils_min": [0.5, 1, 1.5], "repetition_min": 0.5 },
