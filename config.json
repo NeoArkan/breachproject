@@ -1,17 +1,41 @@
 {
-  "version": 1,
+  "version": 7,
   "mode": "normal",
   "mesure_sessions": false,
-  "conditions": { "test-defilement-dev-01": "B" },
+  "conditions": {
+    "test-defilement-dev-01": "B",
+    "testeur-01": "B",
+    "testeur-02": "B",
+    "testeur-03": "B",
+    "testeur-04": "B",
+    "testeur-05": "B",
+    "testeur-06": "B",
+    "testeur-07": "B",
+    "testeur-08": "B",
+    "testeur-09": "B",
+    "testeur-10": "B",
+    "testeur-11": "B",
+    "testeur-12": "B",
+    "testeur-13": "B",
+    "testeur-14": "B",
+    "testeur-15": "B",
+    "testeur-16": "B",
+    "testeur-17": "B",
+    "testeur-18": "B",
+    "testeur-19": "B",
+    "testeur-20": "B",
+    "testeur-21": "T",
+    "testeur-22": "T",
+    "testeur-23": "T",
+    "testeur-24": "A",
+    "testeur-25": "A",
+    "testeur-26": "A"
+  },
   "profils": {
     "A": { "regle": "temps", "seuils_min": [5, 10, 20], "repetition_min": 10 },
     "B": { "regle": "defilement", "seuils_min": [3, 6, 10], "repetition_min": 5 },
     "T": { "mode": "observation" }
   },
   "play": { "seuils_min": [5, 10, 20], "repetition_min": 10 },
-  "defilement": {
-    "seuils_min": [3, 6, 10],
-    "repetition_min": 5,
-    "classes_comptees": ["ViewPager"]
-  }
+  "defilement": { "seuils_min": [3, 6, 10], "repetition_min": 5, "classes_comptees": ["ViewPager"] }
 }
