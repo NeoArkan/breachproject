@@ -1,7 +1,7 @@
 {
-  "version": 9,
+  "version": 10,
   "mode": "normal",
-  "mesure_sessions": false,
+  "mesure_sessions": true,
   "conditions": {
     "test-defilement-dev-01": "B",
     "testeur-01": "B",
