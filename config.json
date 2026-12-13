@@ -1,9 +1,10 @@
 {
-  "version": 12,
+  "version": 13,
   "mode": "normal",
   "mesure_sessions": true,
   "conditions": {
     "test-defilement-dev-01": "B",
+    "test-play-dev-01": "B",
     "testeur-01": "B",
     "testeur-02": "B",
     "testeur-03": "B",
