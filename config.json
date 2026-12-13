@@ -1,10 +1,9 @@
 {
-  "version": 13,
+  "version": 14,
   "mode": "normal",
   "mesure_sessions": true,
   "conditions": {
     "test-defilement-dev-01": "B",
-    "test-play-dev-01": "B",
     "testeur-01": "B",
     "testeur-02": "B",
     "testeur-03": "B",
@@ -34,7 +33,7 @@
   },
   "profils": {
     "A": { "regle": "temps", "seuils_min": [5, 10, 20], "repetition_min": 10 },
-    "B": { "regle": "defilement", "seuils_min": [0.5, 1, 1.5], "repetition_min": 0.5 },
+    "B": { "regle": "defilement", "seuils_min": [3, 6, 10], "repetition_min": 5 },
     "T": { "mode": "observation" }
   },
   "play": { "seuils_min": [3, 6, 10], "repetition_min": 5, "classes_comptees": ["ViewPager"] },
