@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "mode": "normal",
   "mesure_sessions": true,
   "conditions": {
@@ -35,6 +35,10 @@
     "A": { "regle": "temps", "seuils_min": [5, 10, 20], "repetition_min": 10 },
     "B": { "regle": "defilement", "seuils_min": [3, 6, 10], "repetition_min": 5 },
     "T": { "mode": "observation" }
+  },
+  "play": { "seuils_min": [3, 6, 10], "repetition_min": 5, "classes_comptees": ["ViewPager"] },
+  "defilement": { "seuils_min": [3, 6, 10], "repetition_min": 5, "classes_comptees": ["ViewPager"] }
+}
   },
   "play": { "seuils_min": [5, 10, 20], "repetition_min": 10 },
   "defilement": { "seuils_min": [3, 6, 10], "repetition_min": 5, "classes_comptees": ["ViewPager"] }
