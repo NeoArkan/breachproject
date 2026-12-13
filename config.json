@@ -3,7 +3,7 @@
   "mode": "normal",
   "mesure_sessions": true,
   "fin_session_min": 1,
-  "conditions": { "test-defilement-dev-01": "B" },
+  "conditions": { "test-defilement-dev-01": "T" },
   "profils": {
     "A": { "regle": "temps", "seuils_min": [5, 10, 20], "repetition_min": 10 },
     "B": { "regle": "defilement", "seuils_min": [0.5, 1, 1.5], "repetition_min": 0.5 },
