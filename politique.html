@@ -17,7 +17,7 @@
 </head>
 <body>
 <h1>Breach — Politique de confidentialité</h1>
-<p class="maj">Dernière mise à jour : 13 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 14 décembre 2026</p>
 
 <h2>Qui est responsable</h2>
 <p>Breach est une application Android de test. Elle t'affiche une courte pause quand tu défiles longtemps sur Instagram. Cette page explique quelles données elle utilise, où elles vont et comment les faire supprimer.</p>
@@ -28,8 +28,8 @@
 </ul>
 
 <h2>Ce que fait l'application</h2>
-<p>Breach tourne en arrière-plan sur ton téléphone. Elle vérifie si Instagram est à l'écran et mesure le temps que tu passes à défiler dans les Reels. Quand un seuil de temps est atteint, elle affiche une carte par-dessus Instagram, avec deux boutons et quatre smileys. Ton choix est enregistré dans un tableur. Selon la version de test qui t'est attribuée, la carte peut se déclencher sur le temps passé sur Instagram plutôt que sur les Reels, ou ne pas s'afficher du tout (version témoin) : l'application mesure alors ton usage sans rien afficher.</p>
-<p>Pour cela, l'application demande : l'accès aux données d'utilisation, l'affichage par-dessus les autres applications et le service d'accessibilité d'Android. Chaque accord est demandé séparément, et tu peux le retirer à tout moment.</p>
+<p>Breach tourne en arrière-plan sur ton téléphone. Elle vérifie si Instagram est à l'écran et mesure le temps que tu passes sur Instagram et, dans la version avec détection du défilement, le temps que tu passes à défiler dans les Reels. Quand un seuil de temps est atteint, elle affiche une carte par-dessus Instagram, avec deux boutons et quatre smileys. Ton choix est enregistré dans un tableur. Selon la version de test qui t'est attribuée, la carte peut se déclencher sur le temps passé sur Instagram plutôt que sur les Reels, ou ne pas s'afficher du tout (version témoin) : l'application mesure alors ton usage sans rien afficher.</p>
+<p>Pour cela, l'application demande : l'accès aux données d'utilisation et l'affichage par-dessus les autres applications. Seule la version avec détection du défilement demande aussi le service d'accessibilité d'Android. Chaque accord est demandé séparément, et tu peux le retirer à tout moment.</p>
 
 <h2>Données envoyées au tableur</h2>
 <p>Seules ces données quittent ton téléphone, rattachées à ton code de testeur (par exemple testeur-01), jamais à ton nom.</p>
@@ -43,7 +43,7 @@
 <tr><td>Bouton touché</td><td>Poser le téléphone ou continuer</td><td>Mesurer l'effet de la carte</td></tr>
 <tr><td>Temps de réponse</td><td>En millisecondes</td><td>Savoir si la carte a été lue</td></tr>
 <tr><td>Condition</td><td>A, B, T (version témoin) ou base : la version de test qui t'est attribuée</td><td>Comparer deux versions</td></tr>
-<tr><td>Mesure de session (versions qui l'incluent)</td><td>Heure de début, durée sur Instagram, durée de défilement dans les Reels, nombre de cartes affichées, secondes entre la dernière carte et ta sortie, session terminée dans les 30 secondes après une carte ou non, version de l'application, service d'accessibilité actif ou non</td><td>Savoir si les sessions raccourcissent</td></tr>
+<tr><td>Mesure de session (versions qui l'incluent)</td><td>Heure de début, durée sur Instagram, durée de défilement dans les Reels (toujours 0 sans accessibilité), nombre de cartes affichées, secondes entre la dernière carte et ta sortie, session terminée dans les 30 secondes après une carte ou non, version de l'application, service d'accessibilité actif ou non</td><td>Savoir si les sessions raccourcissent</td></tr>
 <tr><td>Données techniques de connexion</td><td>Adresse IP, modèle du téléphone et version d'Android, transmis automatiquement à GitHub et à Google</td><td>Inévitable : c'est le fonctionnement d'Internet</td></tr>
 </tbody>
 </table>
@@ -51,7 +51,7 @@
 <h2>Ce qui reste sur ton téléphone</h2>
 <ul>
 <li><strong>L'application au premier plan</strong> : Breach regarde seulement si Instagram est ouvert, pour savoir quand afficher une carte.</li>
-<li><strong>Les défilements</strong> : le service d'accessibilité note qu'un défilement a eu lieu dans Instagram, à quelle heure, et le type technique de la zone qui défile, pour ne compter que les Reels. Il ne lit jamais le contenu de l'écran : ni ce que tu regardes, ni tes messages, ni les noms, ni les autres applications.</li>
+<li><strong>Les défilements</strong> : dans la version avec détection du défilement, le service d'accessibilité note qu'un défilement a eu lieu dans Instagram, à quelle heure, et le type technique de la zone qui défile, pour ne compter que les Reels. Il ne lit jamais le contenu de l'écran : ni ce que tu regardes, ni tes messages, ni les noms, ni les autres applications.</li>
 <li><strong>Tes réglages et ton consentement.</strong></li>
 </ul>
 <p>Ces informations restent sur ton appareil ; seuls des totaux (durée de défilement, nombre de cartes) sont repris dans le résumé de session décrit dans le tableau.</p>
@@ -80,7 +80,7 @@
 <p>Pour arrêter toi-même :</p>
 <ol>
 <li>Arrête la surveillance dans l'application.</li>
-<li>Retire le service d'accessibilité : bouton « Revoir l'écran de consentement », puis « Je refuse ».</li>
+<li>Retire ton accord : bouton « Revoir l'écran de consentement », puis « Je refuse ». Dans la version avec détection du défilement, cela retire aussi le service d'accessibilité.</li>
 <li>Désinstalle l'application, et préviens-moi pour que tes lignes soient supprimées.</li>
 </ol>
 
