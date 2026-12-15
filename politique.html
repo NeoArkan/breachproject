@@ -29,10 +29,10 @@
 
 <h2>Ce que fait l'application</h2>
 <p>Breach tourne en arrière-plan sur ton téléphone. Elle vérifie si Instagram est à l'écran et mesure le temps que tu passes sur Instagram et, dans la version avec détection du défilement, le temps que tu passes à défiler dans les Reels. Quand un seuil de temps est atteint, elle affiche une carte par-dessus Instagram, avec deux boutons et quatre smileys. Ton choix est enregistré dans un tableur. Selon la version de test qui t'est attribuée, la carte peut se déclencher sur le temps passé sur Instagram plutôt que sur les Reels, ou ne pas s'afficher du tout (version témoin) : l'application mesure alors ton usage sans rien afficher.</p>
-<p>Pour cela, l'application demande : l'accès aux données d'utilisation et l'affichage par-dessus les autres applications. Seule la version avec détection du défilement demande aussi le service d'accessibilité d'Android. Chaque accord est demandé séparément, et tu peux le retirer à tout moment.</p>
+<p>Pour cela, l'application demande : l'accès aux données d'utilisation et l'affichage par-dessus les autres applications. Seule la version avec détection du défilement demande aussi le service d'accessibilité d'Android. <!-- ajout v2 -->La version distribuée sur Google Play et celle téléchargeable sur breachapp.tech n'utilisent pas le service d'accessibilité. Chaque accord est demandé séparément, et tu peux le retirer à tout moment.</p>
 
 <h2>Données envoyées au tableur</h2>
-<p>Seules ces données quittent ton téléphone, rattachées à ton code de testeur (par exemple testeur-01), jamais à ton nom.</p>
+<p>Seules ces données quittent ton téléphone, rattachées à ton code de testeur (par exemple testeur-01), jamais à ton nom. <!-- ajout v2 -->Les visiteurs qui n'ont pas de code personnel utilisent le code commun « public », partagé par tous : ce code ne permet pas, à lui seul, de les identifier.</p>
 <table>
 <thead><tr><th>Donnée</th><th>Détail</th><th>Pourquoi</th></tr></thead>
 <tbody>
@@ -66,7 +66,7 @@
 
 <h2>Services tiers</h2>
 <ul>
-<li><strong>Google Sheets et Google Apps Script</strong> reçoivent et stockent les lignes du tableau ci-dessus. Google traite ces données selon ses propres conditions. Google reçoit aussi l'adresse IP, le modèle du téléphone et la version d'Android de chaque appareil qui envoie une ligne.</li>
+<li><strong>Google Sheets et Google Apps Script</strong> reçoivent et stockent les lignes du tableau ci-dessus. <!-- ajout v2 -->Les données sont donc stockées dans un tableur Google (Google Sheets) ; Google intervient comme prestataire technique. Google traite ces données selon ses propres conditions. Google reçoit aussi l'adresse IP, le modèle du téléphone et la version d'Android de chaque appareil qui envoie une ligne.</li>
 <li><strong>GitHub Pages</strong> héberge la page des cartes et le fichier de réglages. Il peut conserver dans ses journaux techniques l'adresse IP des appareils qui chargent ces fichiers. Comme l'adresse de la carte contient ton code de testeur, ces journaux peuvent aussi l'enregistrer, avec le modèle du téléphone et la version d'Android. Une adresse IP est une donnée personnelle au sens du RGPD. Quand l'application télécharge le fichier de réglages, elle n'envoie ni code testeur ni identifiant.</li>
 </ul>
 <p>Google et GitHub sont des entreprises américaines : ces données peuvent être traitées hors de l'Union européenne, selon leurs propres conditions.</p>
